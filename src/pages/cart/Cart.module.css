@@ -1,0 +1,67 @@
+/* Cart.module.css */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    background-color: #f5f5f5;
+    min-height: 80vh;
+  }
+  
+  .title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 1.5rem;
+  }
+  
+  .cart_items {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 2rem;
+  }
+  
+  .empty {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 1rem;
+  }
+  
+  .total {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #222;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .container {
+      padding: 1.5rem;
+    }
+  
+    .title {
+      font-size: 1.75rem;
+    }
+  
+    .total {
+      font-size: 1.3rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .container {
+      padding: 1rem;
+    }
+  
+    .title {
+      font-size: 1.5rem;
+      text-align: center;
+    }
+  
+    .total {
+      font-size: 1.1rem;
+    }
+  }
+  

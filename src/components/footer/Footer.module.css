@@ -1,0 +1,23 @@
+.container {
+    width: 100%;
+    padding: 1.5rem 2rem;
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  
+  @media (max-width: 768px) {
+    .container {
+      padding: 1.2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .container {
+      padding: 1rem 1rem;
+      font-size: 0.85rem;
+    }
+  }
+  
