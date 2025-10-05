@@ -9,6 +9,7 @@ import Cart from './pages/cart/CartPage';
 import Login from './pages/login/LoginPage';
 import Register from './pages/register/RegisterPage';
 import Profile from './pages/profile/ProfilePage';
+import ShoppingCar from './pages/shoppingCar/ShoppingCarPage';
 
 const ProtectedRoute = ({ children }) => {
   const { user } = useContext(AppContext);
@@ -27,6 +28,7 @@ function App(){
         <Route path="/profile" element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
         <Route path="/login" element={<Login/>}/>
         <Route path="/register" element={<Register/>}/>
+        <Route path="/shoppingCar" element={<ShoppingCar/>}/>
       </Routes>
       <Footer/>
     </AppProvider>

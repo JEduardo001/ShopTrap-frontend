@@ -18,6 +18,8 @@ function Header(){
           <Link to="/login" className={styles.navLink}>Login</Link>
           <Link to="/register" className={styles.navLink}>Register</Link>
         </>}
+        <Link to="/shoppingCar" className={styles.navLink}>Shopping Car</Link>
+
       </nav>
     </header>
   )
