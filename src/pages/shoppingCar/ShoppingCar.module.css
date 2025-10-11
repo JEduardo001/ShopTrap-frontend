@@ -9,134 +9,133 @@
     color: #222;
     background-color: #f9f9f9;
     min-height: 100vh;
-  }
-  
-  .title {
-    font-size: 2rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    text-align: center;
-    color: #111;
-  }
-  
-  .cartList {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-align: center;
+  color: #111;
+}
+
+.cartList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cartItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s;
+}
+
+.cartItem:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.productImage {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.productInfo {
+  flex: 1;
+  margin-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.productName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #111;
+}
+
+.productPrice {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.cartControls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.quantityInput {
+  width: 50px;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.removeButton {
+  background-color: #e53935;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.removeButton:hover {
+  background-color: #c62828;
+}
+
+.checkoutSection {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.totalLabel {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.checkoutButton {
+  padding: 0.8rem 1.5rem;
+  background-color: #222;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.checkoutButton:hover {
+  background-color: #555;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
   .cartItem {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #fff;
-    border-radius: 12px;
-    padding: 1rem 1.5rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    transition: box-shadow 0.2s;
-  }
-  
-  .cartItem:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  }
-  
-  .productImage {
-    width: 80px;
-    height: 80px;
-    border-radius: 8px;
-    object-fit: cover;
-  }
-  
-  .productInfo {
-    flex: 1;
-    margin-left: 1rem;
-    display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    align-items: flex-start;
   }
-  
-  .productName {
-    font-size: 1rem;
-    font-weight: 500;
-    color: #111;
-  }
-  
-  .productPrice {
-    font-size: 0.95rem;
-    color: #555;
-  }
-  
+
   .cartControls {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+    margin-top: 0.5rem;
   }
-  
-  .quantityInput {
-    width: 50px;
-    padding: 0.3rem 0.5rem;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    text-align: center;
+
+  .productImage {
+    width: 60px;
+    height: 60px;
   }
-  
-  .removeButton {
-    background-color: #e53935;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 0.5rem 0.8rem;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-  
-  .removeButton:hover {
-    background-color: #c62828;
-  }
-  
-  .checkoutSection {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-  
-  .totalLabel {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: #111;
-  }
-  
-  .checkoutButton {
-    padding: 0.8rem 1.5rem;
-    background-color: #222;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
-  }
-  
-  .checkoutButton:hover {
-    background-color: #555;
-    transform: translateY(-1px);
-  }
-  
-  @media (max-width: 768px) {
-    .cartItem {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  
-    .cartControls {
-      margin-top: 0.5rem;
-    }
-  
-    .productImage {
-      width: 60px;
-      height: 60px;
-    }
-  }
-  
+}

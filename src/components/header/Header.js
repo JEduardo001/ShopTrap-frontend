@@ -15,7 +15,7 @@ function Header() {
 
   return (
     <header className={styles.container}>
-      <Link to="/" className={styles.logo}>🛍️ MinimalShop</Link>
+      <Link to="/" className={styles.logo}>🛍️ ShopTrap</Link>
 
       <nav className={styles.nav}>
         <Link to="/products" className={styles.navLink}>

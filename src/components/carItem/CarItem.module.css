@@ -1,77 +1,76 @@
-.container {
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
-    background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    margin-bottom: 1rem;
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 0.25rem;
+}
+
+.details {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.quantity {
+  color: #777;
+  font-weight: 500;
+}
+
+.removeBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+  color: #d32f2f;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.removeBtn:hover {
+  background: #ffe6e6;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 0.8rem 1rem;
   }
-  
+
   .name {
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: #222;
-    margin-bottom: 0.5rem;
-  }
-  
-  .details {
     font-size: 1rem;
-    color: #555;
-    margin-bottom: 0.75rem;
   }
-  
-  .button {
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 8px;
-    background-color: #222;
-    color: #fff;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
+
+  .details {
+    font-size: 0.9rem;
   }
-  
-  .button:hover {
-    background-color: #555;
-    transform: translateY(-1px);
+
+  .removeBtn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.7rem;
   }
-  
-  @media (max-width: 768px) {
-    .container {
-      padding: 0.8rem;
-    }
-  
-    .name {
-      font-size: 1rem;
-    }
-  
-    .details {
-      font-size: 0.95rem;
-    }
-  
-    .button {
-      font-size: 0.9rem;
-      padding: 0.45rem 0.9rem;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .container {
-      padding: 0.7rem;
-    }
-  
-    .name {
-      font-size: 0.95rem;
-    }
-  
-    .details {
-      font-size: 0.9rem;
-    }
-  
-    .button {
-      font-size: 0.85rem;
-      padding: 0.4rem 0.8rem;
-    }
-  }
-  
+}
