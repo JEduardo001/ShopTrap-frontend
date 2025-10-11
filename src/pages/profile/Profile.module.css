@@ -1,43 +1,90 @@
+.profileContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f4f6f8;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
-.container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 2rem;
-    min-height: 80vh;
-    background-color: #f5f5f5;
+.profileForm {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 500px;
+  transition: transform 0.2s;
+}
+
+.profileForm:hover {
+  transform: translateY(-3px);
+}
+
+.profileForm h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 26px;
+  color: #333333;
+  font-weight: 600;
+}
+
+.profileForm label {
+  display: block;
+  margin-bottom: 6px;
+  color: #555555;
+  font-weight: 500;
+}
+
+.profileForm input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+
+.profileForm input:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.profileForm button {
+  width: 100%;
+  padding: 14px;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.profileForm button:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .profileForm {
+    padding: 30px 20px;
   }
-  
-  .title {
-    font-size: 2rem;
-    font-weight: 600;
-    color: #222;
-    margin-bottom: 1.5rem;
+
+  .profileForm h2 {
+    font-size: 22px;
   }
-  
-  .info {
-    font-size: 1rem;
-    color: #333;
-    margin-bottom: 0.75rem;
+
+  .profileForm input {
+    font-size: 14px;
   }
-  
-  @media (max-width: 768px) {
-    .title {
-      font-size: 1.75rem;
-    }
-  
-    .info {
-      font-size: 0.95rem;
-    }
+
+  .profileForm button {
+    font-size: 15px;
   }
-  
-  @media (max-width: 480px) {
-    .title {
-      font-size: 1.5rem;
-    }
-  
-    .info {
-      font-size: 0.9rem;
-    }
-  }
-  
+}

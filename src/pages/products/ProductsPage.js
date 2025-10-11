@@ -1,21 +1,19 @@
 import React,{useState, useEffect} from 'react';
 import ProductCard from '../../components/productCar/ProductCar';
 import styles from './Products.module.css';
-import {fetchProducts,fetchCategories} from '../../services/api/home/home.js';
+import {fetchProducts,fetchCategories,fetchProductsFiltered} from '../../services/api/home/home.js';
 import Modal from '../../components/modal/Modal.js';
 
 function Products(){
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [products, setProducts] = useState([]);
-  const [filteredProducts, setFilteredProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [filters, setFilters] = useState({
-    category: '',
+    idCategory: 'null',
     price: '',
     discount: false,
   });
    
-
   useEffect(() => {
     getCategories()
     getProducts()
@@ -42,29 +40,28 @@ function Products(){
   }
 
   const handleFilterChange = (e) => {
-    const { name, value, type, checked } = e.target;
+    var { name, value, type, checked } = e.target;
+  
     setFilters(prev => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value
     }));
   };
 
-  const applyFilters = () => {
-    let filtered = [...products];
 
-    if (filters.category) {
-      filtered = filtered.filter(p => p.category?.toLowerCase() === filters.category.toLowerCase());
+  const applyFilters = async () => {
+    if(filters.idCategory === ""){
+      getProducts()
+      return
     }
-
-    if (filters.price) {
-      filtered = filtered.filter(p => p.price <= parseFloat(filters.price));
+    try {
+      const productsFiltered = await fetchProductsFiltered(filters);
+      console.log("productsFiltered",productsFiltered);
+      setProducts(productsFiltered.data);
+    } catch (error) {
+      console.error("Error fetching filtered products:", error);
+      alert("Error al filtrar los productos, por favor intente nuevamente.");
     }
-
-    if (filters.discount) {
-      filtered = filtered.filter(p => p.discount === true);
-    }
-
-    setFilteredProducts(filtered);
   };
 
   return(
@@ -83,11 +80,11 @@ function Products(){
 
       {/* FILTROS */}
       <div className={styles.filters}>
-        <select name="category" value={filters.category} onChange={handleFilterChange}>
+        <select name="idCategory" value={filters.idCategory} onChange={handleFilterChange}>
           <option value="">Todas las categorías</option>
           {
             categories.map(cat => (
-              <option key={cat.id} value={cat.name.toLowerCase()}>{cat.name}</option>
+              <option key={cat.id} value={cat.id}>{cat.name}</option>
             ))
           }
         
@@ -116,10 +113,10 @@ function Products(){
 
       {/* PRODUCTOS */}
       <div className={styles.container}>
-        {filteredProducts.length === 0 ? (
+        {products.length === 0 ? (
           <p>No hay productos</p>
         ) : (
-          filteredProducts.map(p => <ProductCard key={p.id} product={p}/>)
+          products.map(p => <ProductCard key={p.id} product={p}/>)
         )}
       </div>
     </div>

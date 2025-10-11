@@ -10,13 +10,12 @@ export const fetchProducts = async () => {
         return data;
     } catch (error) {
         console.error("Error fetching products:", error);
-        throw error;
     }
 }
 
 export const fetchCategories = async () => {
     try {
-        const response = await fetch(`${apiUrl}/categories/getAll`);
+        const response = await fetch(`${apiUrl}/category/getAll`);
         if (!response.ok) {
         throw new Error("Network response was not ok");
         }
@@ -24,7 +23,24 @@ export const fetchCategories = async () => {
         return data;
     } catch (error) {
         console.error("Error fetching categories:", error);
-        throw error;
     }
 }
 
+export const fetchProductsFiltered = async (filters) => {
+    try {
+        const response = await fetch(`${apiUrl}/product/getFiltered?page=0&size=5`,{
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(filters),
+        });
+        if (!response.ok) {
+        throw new Error("Network response was not ok");
+        }
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error("Error fetching filtered products:", error);
+    }
+}
