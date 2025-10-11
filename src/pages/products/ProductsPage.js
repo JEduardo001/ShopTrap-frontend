@@ -1,6 +1,8 @@
 import React,{useState, useEffect} from 'react';
 import ProductCard from '../../components/productCar/ProductCar';
 import styles from './Products.module.css';
+import { Filter, Tag, DollarSign, Percent } from 'lucide-react';
+
 import {fetchProducts,fetchCategories,fetchProductsFiltered} from '../../services/api/home/home.js';
 import Modal from '../../components/modal/Modal.js';
 
@@ -76,40 +78,55 @@ function Products(){
         />
       )}
 
-      <h2 className={styles.title}>Mejorar Busqueda</h2>
+    <div className={styles.wrapper}>
+      <h2 className={styles.title}>
+        <Filter size={22} className={styles.icon} />
+        Mejorar Búsqueda
+      </h2>
 
-      {/* FILTROS */}
       <div className={styles.filters}>
-        <select name="idCategory" value={filters.idCategory} onChange={handleFilterChange}>
-          <option value="">Todas las categorías</option>
-          {
-            categories.map(cat => (
+        <div className={styles.field}>
+          <Tag size={18} className={styles.fieldIcon} />
+          <select
+            name="idCategory"
+            value={filters.idCategory}
+            onChange={handleFilterChange}
+            className={styles.select}
+          >
+            <option value="">Todas las categorías</option>
+            {categories.map(cat => (
               <option key={cat.id} value={cat.id}>{cat.name}</option>
-            ))
-          }
-        
-        </select>
+            ))}
+          </select>
+        </div>
 
-        <input 
-          type="number" 
-          name="price" 
-          value={filters.price} 
-          placeholder="Precio máximo" 
-          onChange={handleFilterChange} 
-        />
+        <div className={styles.field}>
+          <DollarSign size={18} className={styles.fieldIcon} />
+          <input
+            type="number"
+            name="price"
+            value={filters.price}
+            placeholder="Precio máximo"
+            onChange={handleFilterChange}
+            className={styles.input}
+          />
+        </div>
 
-        <label>
-          <input 
-            type="checkbox" 
-            name="discount" 
-            checked={filters.discount} 
-            onChange={handleFilterChange} 
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            name="discount"
+            checked={filters.discount}
+            onChange={handleFilterChange}
           />
           Con descuento
         </label>
 
-        <button onClick={applyFilters}>Aplicar</button>
+        <button className={styles.button} onClick={applyFilters}>
+          Aplicar
+        </button>
       </div>
+    </div>
 
       {/* PRODUCTOS */}
       <div className={styles.container}>
