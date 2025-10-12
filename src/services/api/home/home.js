@@ -1,8 +1,15 @@
 import {apiUrl} from "../../../constants/apiUrl.js";
+import {getToken} from "../../localStorage/index.js";
 
 export const fetchProducts = async () => {
     try {
-        const response = await fetch(`${apiUrl}/product/getAll?page=0&size=10`);
+        const token = getToken();
+        const response = await fetch(`${apiUrl}/product/getAll?page=0&size=10`, {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
         if (!response.ok) {
         throw new Error("Network response was not ok");
         }
@@ -15,7 +22,14 @@ export const fetchProducts = async () => {
 
 export const fetchCategories = async () => {
     try {
-        const response = await fetch(`${apiUrl}/category/getAll`);
+        const token = getToken();
+        console.log("token",token);
+        const response = await fetch(`${apiUrl}/category/getAll`,{
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
         if (!response.ok) {
         throw new Error("Network response was not ok");
         }
@@ -28,10 +42,12 @@ export const fetchCategories = async () => {
 
 export const fetchProductsFiltered = async (filters) => {
     try {
+        const token = getToken();
         const response = await fetch(`${apiUrl}/product/getFiltered?page=0&size=5`,{
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
             },
             body: JSON.stringify(filters),
         });
